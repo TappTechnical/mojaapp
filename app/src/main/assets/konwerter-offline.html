@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>HTML → Android</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1e24;--mut:#6a7280;--bd:#dfe3ea;--ac:#2f6df6;--ok:#17803d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--card:#1f2228;--tx:#eceff4;--mut:#99a1b0;--bd:#323743;--ac:#6b9bff;--ok:#4cc27a}}
+:root[data-theme="dark"]{--bg:#15171b;--card:#1f2228;--tx:#eceff4;--mut:#99a1b0;--bd:#323743;--ac:#6b9bff;--ok:#4cc27a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 2px}p.s{color:var(--mut);margin:0 0 14px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 10px}
+label{display:block;font-size:.88rem;color:var(--mut);margin:8px 0 3px}
+input[type=text],input[type=number],select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit}
+input[type=color]{width:100%;height:42px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);padding:2px}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{display:flex;gap:10px;align-items:center;padding:7px 0;color:var(--tx);font-size:1rem;margin:0}
+.k input{width:20px;height:20px;accent-color:var(--ac)}
+.f{border:2px dashed var(--bd);border-radius:12px;padding:16px;text-align:center;color:var(--mut)}
+.f button,.go{border:0;background:var(--ac);color:#fff;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600}
+.go{width:100%;padding:14px;font-size:1.05rem}
+.f button+button{margin-left:6px;background:transparent;color:var(--ac);border:1px solid var(--ac)}
+#fl{font-size:.85rem;color:var(--mut);margin-top:8px;word-break:break-all}
+#lg{white-space:pre-wrap;font:.85rem/1.4 ui-monospace,Menlo,monospace;color:var(--mut)}
+#lg b{color:var(--ok)}
+input[type=password]{width:100%}input[type=file]{color:var(--tx);max-width:100%}
+.hint,.ab.m{color:var(--mut);font-size:.85rem}.f button{margin:3px}
+.tabs,.opt{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tabs button,.opt button,.rs{border:1px solid var(--ac);background:transparent;color:var(--ac);border-radius:10px;padding:10px 14px;font:inherit;font-weight:600}
+.tabs button.on,.opt button.on{background:var(--ac);color:#fff}
+#dl{display:block;text-align:center;text-decoration:none;margin:12px 0}
+.c:has(#lg:empty){display:none}
+</style>
+</head>
+<body>
+<main>
+<h1><span data-i="title"></span></h1>
+<p class="s" data-i="sub"></p>
+
+
+<div class="c"><h2 data-i="s1"></h2>
+<div class="f"><button type="button" id="bf" data-i="bf"></button><button type="button" id="bd" data-i="bd"></button><button type="button" id="bz">ZIP</button></div>
+<input id="if" type="file" multiple hidden><input id="id" type="file" webkitdirectory multiple hidden><input id="iz" type="file" accept=".zip,application/zip" hidden>
+<p class="hint" id="fl"></p></div>
+
+<div class="c"><h2 data-i="s2"></h2>
+<label data-i="st"></label><input id="st" type="text" value="index.html" autocapitalize="off">
+<label data-i="nm"></label><input id="nm" type="text" value="Moja aplikacja">
+<label data-i="pk"></label><input id="pk" type="text" value="com.example.mojaapp" autocapitalize="off">
+<div class="r"><div><label data-i="ver"></label><input id="vn" type="text" value="1.0"></div><div><label data-i="vc"></label><input id="vc" type="number" value="1" min="1"></div></div>
+<label data-i="ic"></label><input id="ic" type="file" accept="image/*">
+<div class="r"><div><label data-i="ik"></label><input id="ik" type="color" value="#e8501c"></div></div></div>
+
+<div class="c"><h2 data-i="s3"></h2>
+<label data-i="or"></label>
+<select id="or"><option value="unspecified" data-i="auto"></option><option value="portrait" data-i="por"></option><option value="landscape" data-i="lan"></option></select>
+<label class="k"><input id="in" type="checkbox" checked><span data-i="in"></span></label>
+<label class="k"><input id="cm" type="checkbox"><span data-i="cm"></span></label>
+<label class="k"><input id="gp" type="checkbox"><span data-i="gp"></span></label>
+<label class="k"><input id="vb" type="checkbox"><span data-i="vb"></span></label>
+<label class="k"><input id="wm" type="checkbox"><span data-i="wm"></span></label><p class="hint" data-i="perm"></p></div>
+
+<button class="go" id="go" data-i="go"></button>
+<div class="c"><h2>Status</h2><div id="lg"></div></div>
+
+<div class="c"><h2 data-i="set"></h2>
+<div class="tabs"><button class="on" data-tab="0" data-i="tab0"></button><button data-tab="1" data-i="tab1"></button><button data-tab="2" data-i="tab2"></button></div>
+<div class="pn" data-p="0"><div class="opt"><button data-m="light" data-i="light"></button><button data-m="dark" data-i="dark"></button></div></div>
+<div class="pn" data-p="1" hidden><div class="opt" id="ln"></div></div>
+<div class="pn" data-p="2" hidden><p class="ab" data-i="ab1"></p><p class="ab m" data-i="abv"></p><p class="ab m">© TappTechnical</p><p class="ab m" data-i="keyinfo"></p><div class="opt"><button id="ke" data-i="ke"></button><button id="ki" data-i="ki"></button></div><input id="kf" type="file" accept=".json,application/json" hidden><button class="rs" id="rs" data-i="rs"></button></div>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const log=(t,b)=>{$('lg').innerHTML=(b?'<b>'+t+'</b>':t)};
+const F=new Map();
+function showFiles(){const n=[...F.keys()];$('fl').textContent=n.length?t('cnt',n.length)+' '+n.slice(0,12).join(', ')+(n.length>12?' …':''):t('nofiles')}
+function setFiles(list){
+  list=list.filter(([p])=>!/(^|\/)(\.|__MACOSX\/)/.test(p)&&!p.split('/').includes('..'));
+  const root=list.length&&list[0][0].includes('/')?list[0][0].split('/')[0]+'/':'';
+  const cut=root&&list.every(([p])=>p.startsWith(root))?root.length:0;
+  F.clear();list.forEach(([p,d])=>F.set(p.slice(cut),d));
+  const h=[...F.keys()].filter(p=>/\.html?$/i.test(p)).sort((a,b)=>a.split('/').length-b.split('/').length);
+  const best=h.find(p=>/(^|\/)index\.html?$/i.test(p))||h[0];if(best)$('st').value=best;
+  showFiles();
+}
+async function unzip(file){
+  const b=new Uint8Array(await file.arrayBuffer()),v=new DataView(b.buffer),out=[];
+  let e=b.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;
+  if(e<0)throw new Error('ZIP');
+  let p=v.getUint32(e+16,true);
+  for(let i=v.getUint16(e+10,true);i>0;i--){
+    const flag=v.getUint16(p+8,true),m=v.getUint16(p+10,true),cs=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),off=v.getUint32(p+42,true);
+    const name=new TextDecoder().decode(b.subarray(p+46,p+46+nl));
+    p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true);
+    if(name.endsWith('/'))continue;
+    if(flag&1||(m!==0&&m!==8))throw new Error('ZIP: '+name);
+    const s=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true);
+    let d=b.slice(s,s+cs);
+    if(m===8)d=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    out.push([name,d]);
+  }
+  return out;
+}
+const TPL={"AndroidManifest.xml": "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/////yMAAAAeAAAACAAAAx4AAAD/////JAAAAP////8IAAAQIgAAAP////8lAAAA/////wgAABAOAAAAAgEQAEwAAAAHAAAA//////////8nAAAAFAAUAAIAAAAAAAAAIAAAAAgAAAD/////CAAAEBUAAAAgAAAACwAAAP////8IAAAQIgAAAAMBEAAYAAAABwAAAP//////////JwAAAAIBEAA4AAAACwAAAP//////////JgAAABQAFAABAAAAAAAAACAAAAADAAAAGwAAAAgAAAMbAAAAAwEQABgAAAALAAAA//////////8mAAAAAgEQADgAAAAMAAAA//////////8mAAAAFAAUAAEAAAAAAAAAIAAAAAMAAAAaAAAACAAAAxoAAAADARAAGAAAAAwAAAD//////////yYAAAACARAAxAAAAA4AAAD//////////xwAAAAUABQACAAAAAAAAAAgAAAAAAAAAP////8IAAABQQIDASAAAAABAAAAFAAAAAgAAAMUAAAAIAAAAAIAAAD/////CAAAAQAAAX8gAAAABAAAAP////8IAAAS/////yAAAAAMAAAA/////wgAABL/////IAAAAA0AAAD/////CAAAEv////8gAAAADgAAAP////8IAAAS/////yAAAAAPAAAA/////wgAABL/////AgEQAHQAAAAXAAAA//////////8WAAAAFAAUAAQAAAAAAAAAIAAAAAMAAAAfAAAACAAAAx8AAAAgAAAABQAAAP////8IAAAS/////yAAAAAGAAAA/////wgAABD/////IAAAAAcAAAD/////CAAAEaAFAAACARAAJAAAABwAAAD//////////yEAAAAUABQAAAAAAAAAAAACARAAOAAAAB0AAAD//////////xUAAAAUABQAAQAAAAAAAAAgAAAAAwAAABgAAAAIAAADGAAAAAMBEAAYAAAAHQAAAP//////////FQAAAAIBEAA4AAAAHwAAAP//////////HQAAABQAFAABAAAAAAAAACAAAAADAAAAGQAAAAgAAAMZAAAAAwEQABgAAAAfAAAA//////////8dAAAAAwEQABgAAAAcAAAA//////////8hAAAAAwEQABgAAAAXAAAA//////////8WAAAAAwEQABgAAAAOAAAA//////////8cAAAAAwEQABgAAAACAAAA//////////8iAAAAAQEQABgAAAACAAAA/////xcAAAAgAAAA", "classes.dex": "ZGV4CjAzNQAg0YUtjGL4jmdJjDUBi2bqoP5cSZ69XjlcBAAAcAAAAHhWNBIAAAAAAAAAAKQDAAAQAAAAcAAAAAgAAACwAAAAAQAAANAAAAABAAAA3AAAAAMAAADkAAAAAgAAAPwAAAAgAwAAPAEAAGwBAAB0AQAAdwEAAJ8BAADAAQAA5AEAAAQCAAAnAgAAOwIAAD4CAABLAgAAWAIAAGACAABmAgAAbQIAANQCAAABAAAAAgAAAAMAAAAEAAAABQAAAAYAAAAHAAAACAAAAAgAAAAHAAAAAAAAAAEAAAAKAAAAAQAAAAAAAAACAAAAAAAAAAYAAAAAAAAAAQAAABEAAAAGAAAAAAAAAP////+EAwAAUQMAAGcDAAACAAAAEQAAAAYAAAAAAAAA/////5QDAABdAwAAAAAAAAEAAQABAAAAAAAAAAQAAABwEAIAAAAOAAEAAQABAAAAAAAAAAQAAABwEAIAAAAOAAY8aW5pdD4AAUkAJkxjb20vdGFwcHRlY2huaWNhbC9hcGxpa2FjamEvUiRtaXBtYXA7AB9MY29tL3RhcHB0ZWNobmljYWwvYXBsaWthY2phL1I7ACJMZGFsdmlrL2Fubm90YXRpb24vRW5jbG9zaW5nQ2xhc3M7AB5MZGFsdmlrL2Fubm90YXRpb24vSW5uZXJDbGFzczsAIUxkYWx2aWsvYW5ub3RhdGlvbi9NZW1iZXJDbGFzc2VzOwASTGphdmEvbGFuZy9PYmplY3Q7AAFWAAthY2Nlc3NGbGFncwALaWNfbGF1bmNoZXIABm1pcG1hcAAEbmFtZQAFdmFsdWUAZX5+RDh7ImJhY2tlbmQiOiJkZXgiLCJjb21waWxhdGlvbi1tb2RlIjoiZGVidWciLCJoYXMtY2hlY2tzdW1zIjp0cnVlLCJtaW4tYXBpIjoyMSwidmVyc2lvbiI6IjguMi40NyJ9AGR+fn57Ikxjb20vdGFwcHRlY2huaWNhbC9hcGxpa2FjamEvUiRtaXBtYXA7IjoiNjBkOTE5MCIsIkxjb20vdGFwcHRlY2huaWNhbC9hcGxpa2FjamEvUjsiOiI3ODcyMGU2MSJ9AAIDAQ0YAgIEAgkEGQwXCwIFAQ0cARgBAQABAAAJAIKABLwCAAABAAGCgATUAgFkAAABfwAAAAIAAAA6AwAAQAMAAAEAAABJAwAAcAMAAAAAAAAAAAAAAAAAAHwDAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAEAAAAAAAAAAQAAABAAAABwAAAAAgAAAAgAAACwAAAAAwAAAAEAAADQAAAABAAAAAEAAADcAAAABQAAAAMAAADkAAAABgAAAAIAAAD8AAAAASAAAAIAAAA8AQAAAiAAABAAAABsAQAABCAAAAMAAAA6AwAAACAAAAIAAABRAwAABSAAAAEAAABnAwAAAxAAAAIAAABwAwAABiAAAAIAAACEAwAAABAAAAEAAACkAwAA", "classes2.dex": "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OwAVTGFuZHJvaWQvdmlldy9XaW5kb3c7ADBMYW5kcm9pZC93ZWJraXQvR2VvbG9jYXRpb25QZXJtaXNzaW9ucyRDYWxsYmFjazsAIkxhbmRyb2lkL3dlYmtpdC9QZXJtaXNzaW9uUmVxdWVzdDsAHkxhbmRyb2lkL3dlYmtpdC9WYWx1ZUNhbGxiYWNrOwAeTGFuZHJvaWQvd2Via2l0L1ZhbHVlQ2FsbGJhY2s8ADJMYW5kcm9pZC93ZWJraXQvVmFsdWVDYWxsYmFjazxbTGFuZHJvaWQvbmV0L1VyaTs+OwAyTGFuZHJvaWQvd2Via2l0L1dlYkNocm9tZUNsaWVudCRGaWxlQ2hvb3NlclBhcmFtczsAIExhbmRyb2lkL3dlYmtpdC9XZWJDaHJvbWVDbGllbnQ7ACNMYW5kcm9pZC93ZWJraXQvV2ViUmVzb3VyY2VSZXF1ZXN0OwAcTGFuZHJvaWQvd2Via2l0L1dlYlNldHRpbmdzOwAYTGFuZHJvaWQvd2Via2l0L1dlYlZpZXc7AB5MYW5kcm9pZC93ZWJraXQvV2ViVmlld0NsaWVudDsAKUxhbmRyb2lkL3dpZGdldC9GcmFtZUxheW91dCRMYXlvdXRQYXJhbXM7ABxMYW5kcm9pZC93aWRnZXQvRnJhbWVMYXlvdXQ7ABlMYW5kcm9pZC93aWRnZXQvVGV4dFZpZXc7ACxMY29tL3RhcHB0ZWNobmljYWwvYXBsaWthY2phL01haW5BY3Rpdml0eSQxOwAuTGNvbS90YXBwdGVjaG5pY2FsL2FwbGlrYWNqYS9NYWluQWN0aXZpdHkkMiQxOwAsTGNvbS90YXBwdGVjaG5pY2FsL2FwbGlrYWNqYS9NYWluQWN0aXZpdHkkMjsAKkxjb20vdGFwcHRlY2huaWNhbC9hcGxpa2FjamEvTWFpbkFjdGl2aXR5OwAjTGRhbHZpay9hbm5vdGF0aW9uL0VuY2xvc2luZ01ldGhvZDsAHkxkYWx2aWsvYW5ub3RhdGlvbi9Jbm5lckNsYXNzOwAdTGRhbHZpay9hbm5vdGF0aW9uL1NpZ25hdHVyZTsAGExqYXZhL2xhbmcvQ2hhclNlcXVlbmNlOwAVTGphdmEvbGFuZy9FeGNlcHRpb247ABJMamF2YS9sYW5nL09iamVjdDsAFExqYXZhL2xhbmcvUnVubmFibGU7ABJMamF2YS9sYW5nL1N0cmluZzsAEU1haW5BY3Rpdml0eS5qYXZhAAFWAAJWRgACVkkAA1ZJSQAEVklJSQAFVklJSUkABFZJSUwAAlZMAANWTEkAA1ZMTAAEVkxaWgACVloAAVoAAlpMAANaTEwABFpMTEwAAVsAEltMYW5kcm9pZC9uZXQvVXJpOwATW0xqYXZhL2xhbmcvU3RyaW5nOwALYWNjZXNzRmxhZ3MAB2FkZFZpZXcAGmFuZHJvaWQuaW50ZW50LmFjdGlvbi5WSUVXAAFiAAFjAAljYW5Hb0JhY2sAAmNiAAxjcmVhdGVJbnRlbnQAAWQAAWUAAWYAI2ZpbGU6Ly8vYW5kcm9pZF9hc3NldC9odG1sMmFway5odG1sAAxnZXREZWNvclZpZXcADGdldFJlc291cmNlcwAJZ2V0U2NoZW1lAAtnZXRTZXR0aW5ncwAGZ2V0VXJsAAlnZXRXaW5kb3cABmdvQmFjawAFZ3JhbnQACGhpZGVCYXJzAARodHRwAAZpbnZva2UAB2xvYWRVcmwABG5hbWUAAW8AEG9uQWN0aXZpdHlSZXN1bHQADW9uQmFja1ByZXNzZWQACG9uQ3JlYXRlACJvbkdlb2xvY2F0aW9uUGVybWlzc2lvbnNTaG93UHJvbXB0AAdvblBhdXNlABNvblBlcm1pc3Npb25SZXF1ZXN0AA5vblJlY2VpdmVWYWx1ZQAIb25SZXN1bWUAEW9uU2hvd0ZpbGVDaG9vc2VyABRvbldpbmRvd0ZvY3VzQ2hhbmdlZAABcAALcGFyc2VSZXN1bHQAAXEAAXIABHJvb3QAA3J1bgANcnVuT25VaVRocmVhZAABcwACc2MAEnNldEFsbG93RmlsZUFjY2VzcwAec2V0QWxsb3dGaWxlQWNjZXNzRnJvbUZpbGVVUkxzACNzZXRBbGxvd1VuaXZlcnNhbEFjY2Vzc0Zyb21GaWxlVVJMcwASc2V0QmFja2dyb3VuZENvbG9yAAxzZXRDbGlja2FibGUADnNldENvbnRlbnRWaWV3ABRzZXREb21TdG9yYWdlRW5hYmxlZAAVc2V0R2VvbG9jYXRpb25FbmFibGVkABRzZXRKYXZhU2NyaXB0RW5hYmxlZAAjc2V0TWVkaWFQbGF5YmFja1JlcXVpcmVzVXNlckdlc3R1cmUACnNldFBhZGRpbmcAEXNldFN0YXR1c0JhckNvbG9yABVzZXRTeXN0ZW1VaVZpc2liaWxpdHkAB3NldFRleHQADHNldFRleHRDb2xvcgALc2V0VGV4dFNpemUAEnNldFdlYkNocm9tZUNsaWVudAAQc2V0V2ViVmlld0NsaWVudAAYc2hvdWxkT3ZlcnJpZGVVcmxMb2FkaW5nAA1zdGFydEFjdGl2aXR5ABZzdGFydEFjdGl2aXR5Rm9yUmVzdWx0AApzdGFydHNXaXRoAAZ0aGlzJDAABnRoaXMkMQABdQABdgAFdmFsJHIABXZhbHVlAAF3AAJ3bQDsAX5+fnsiTGNvbS90YXBwdGVjaG5pY2FsL2FwbGlrYWNqYS9NYWluQWN0aXZpdHkkMTsiOiI0OGYwYzhhZCIsIkxjb20vdGFwcHRlY2huaWNhbC9hcGxpa2FjamEvTWFpbkFjdGl2aXR5JDIkMTsiOiI0YzgxNmM5MSIsIkxjb20vdGFwcHRlY2huaWNhbC9hcGxpa2FjamEvTWFpbkFjdGl2aXR5JDI7IjoiNzAyMWVkOWUiLCJMY29tL3RhcHB0ZWNobmljYWwvYXBsaWthY2phL01haW5BY3Rpdml0eTsiOiI4ZGY5MjMwZCJ9AAIaAYgBGjwCGwJABABYHgIcAYgBHAEXAQIaAYgBGjUCHAGIARwIFwAXGxcVFz0XDRcEFxcXAgIcAYgBHAQXFRc9Fw0XBAABAQEAkCAvgIAEwBAwAewPAAIBAQGQIAGQIDGAgATcEDIB/BAAAQEDA5AgM4CABPARNAGMEgEBqBIBAaQRAAIBBwQAAQA3gYAE0BI5AOgSAQSUEwEBzBMBBIAUAQSoFgEEzBYBAfAWAAACAAAABRcAAAwXAAABAAAAFBcAAAIAAAAdFwAADBcAAAEAAAAkFwAAAQAAADsXAAC0FwAAAAAAAAAAAAAAAAAAyBcAAAAAAAABAAAAAAAAADEAAADAFwAAtBcAAAAAAAABAAAAAAAAADYAAADUFwAAAAAAAAEAAAAAAAAAAAAAAAQAAADcFwAAEAAAAAAAAAABAAAAAAAAAAEAAACMAAAAcAAAAAIAAAAmAAAAoAIAAAMAAAAnAAAAOAMAAAQAAAAGAAAADAUAAAUAAABGAAAAPAUAAAYAAAAEAAAAbAcAAAEgAAAQAAAA7AcAAAMgAAAQAAAAiAsAAAEQAAAdAAAAHAwAAAIgAACMAAAAGA0AAAQgAAAGAAAABRcAAAAgAAAEAAAAShcAAAMQAAAFAAAAtBcAAAYgAAAEAAAA5BcAAAAQAAABAAAAPBgAAA==", "classes3.dex": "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ARgPAB8Bdw4AKAJ4AA4AKAAOACwDegBeDgQFPgwVARADAEMcACYBdw4AKgJTPg4AKAFhDqUADwAOADYADtIAMwNgYUIOARMPADkADgASAT0OPJd4WgMAYhS1PWkDAWUQpWl4q654ADoADgA7AA4AOAFEDgABAAAAHQAAAAEAAAAAAAAAAgAAAAAAAAADAAAAAAAAAAMAAAABAAAAAgAAAAEAAAADAAAAAgAAAAMAAAABAAAABQAAAAEAAAAGAAAAAgAAAAYABwABAAAACgAAAAEAAAANAAAAAQAAABEAAAACAAAAFgAKAAEAAAAXAAAAAQAAABwAAAABAAAAHgAAAAIAAAAeAAQAAgAAAB4ACQADAAAAHgAgACAAAAABAAAAIAAAAAEAAAAiAAAAAwAAABAACwAMAAAAAgAAABAADgACAAAAAAADAAEoAAMoKVYAAilaAAY8aW5pdD4AAj47AAFJAAFMAANMSUwAFkxhbmRyb2lkL2FwcC9BY3Rpdml0eTsAGUxhbmRyb2lkL2NvbnRlbnQvQ29udGV4dDsAGExhbmRyb2lkL2NvbnRlbnQvSW50ZW50OwARTGFuZHJvaWQvbmV0L1VyaTsAE0xhbmRyb2lkL29zL0J1bmRsZTsAE0xhbmRyb2lkL3ZpZXcvVmlldzsAJUxhbmRyb2lkL3ZpZXcvVmlld0dyb3VwJExheW91dFBhcmFtczsAFUxhbmRyb2lkL3ZpZXcvV2luZG93OwAwTGFuZHJvaWQvd2Via2l0L0dlb2xvY2F0aW9uUGVybWlzc2lvbnMkQ2FsbGJhY2s7ACJMYW5kcm9pZC93ZWJraXQvUGVybWlzc2lvblJlcXVlc3Q7AB5MYW5kcm9pZC93ZWJraXQvVmFsdWVDYWxsYmFjazsAHkxhbmRyb2lkL3dlYmtpdC9WYWx1ZUNhbGxiYWNrPAAyTGFuZHJvaWQvd2Via2l0L1ZhbHVlQ2FsbGJhY2s8W0xhbmRyb2lkL25ldC9Vcmk7PjsAMkxhbmRyb2lkL3dlYmtpdC9XZWJDaHJvbWVDbGllbnQkRmlsZUNob29zZXJQYXJhbXM7ACBMYW5kcm9pZC93ZWJraXQvV2ViQ2hyb21lQ2xpZW50OwAjTGFuZHJvaWQvd2Via2l0L1dlYlJlc291cmNlUmVxdWVzdDsAHExhbmRyb2lkL3dlYmtpdC9XZWJTZXR0aW5nczsAGExhbmRyb2lkL3dlYmtpdC9XZWJWaWV3OwAeTGFuZHJvaWQvd2Via2l0L1dlYlZpZXdDbGllbnQ7AClMYW5kcm9pZC93aWRnZXQvRnJhbWVMYXlvdXQkTGF5b3V0UGFyYW1zOwAcTGFuZHJvaWQvd2lkZ2V0L0ZyYW1lTGF5b3V0OwAkTGNvbS9leGFtcGxlL21vamFhcHAvTWFpbkFjdGl2aXR5JDE7ACZMY29tL2V4YW1wbGUvbW9qYWFwcC9NYWluQWN0aXZpdHkkMiQxOwAkTGNvbS9leGFtcGxlL21vamFhcHAvTWFpbkFjdGl2aXR5JDI7ACJMY29tL2V4YW1wbGUvbW9qYWFwcC9NYWluQWN0aXZpdHk7ACNMZGFsdmlrL2Fubm90YXRpb24vRW5jbG9zaW5nTWV0aG9kOwAeTGRhbHZpay9hbm5vdGF0aW9uL0lubmVyQ2xhc3M7AB1MZGFsdmlrL2Fubm90YXRpb24vU2lnbmF0dXJlOwAVTGphdmEvbGFuZy9FeGNlcHRpb247ABJMamF2YS9sYW5nL09iamVjdDsAFExqYXZhL2xhbmcvUnVubmFibGU7ABJMamF2YS9sYW5nL1N0cmluZzsAEU1haW5BY3Rpdml0eS5qYXZhAAFWAAJWSQADVklJAARWSUlMAAJWTAADVkxJAANWTEwABFZMWloAAlZaAAFaAAJaTAADWkxMAARaTExMAAFbABJbTGFuZHJvaWQvbmV0L1VyaTsAE1tMamF2YS9sYW5nL1N0cmluZzsAC2FjY2Vzc0ZsYWdzAAdhZGRWaWV3ABphbmRyb2lkLmludGVudC5hY3Rpb24uVklFVwABYgABYwAJY2FuR29CYWNrAAJjYgAMY3JlYXRlSW50ZW50AAFkAAFlAAFmACNmaWxlOi8vL2FuZHJvaWRfYXNzZXQvaHRtbDJhcGsuaHRtbAAMZ2V0RGVjb3JWaWV3AAxnZXRSZXNvdXJjZXMACWdldFNjaGVtZQALZ2V0U2V0dGluZ3MABmdldFVybAAJZ2V0V2luZG93AAZnb0JhY2sABWdyYW50AAhoaWRlQmFycwAEaHR0cAAGaW52b2tlAAdsb2FkVXJsAARuYW1lAAFvABBvbkFjdGl2aXR5UmVzdWx0AA1vbkJhY2tQcmVzc2VkAAhvbkNyZWF0ZQAib25HZW9sb2NhdGlvblBlcm1pc3Npb25zU2hvd1Byb21wdAAHb25QYXVzZQATb25QZXJtaXNzaW9uUmVxdWVzdAAOb25SZWNlaXZlVmFsdWUACG9uUmVzdW1lABFvblNob3dGaWxlQ2hvb3NlcgAUb25XaW5kb3dGb2N1c0NoYW5nZWQAAXAAC3BhcnNlUmVzdWx0AAFxAAFyAARyb290AANydW4ADXJ1bk9uVWlUaHJlYWQAAXMAAnNjABJzZXRBbGxvd0ZpbGVBY2Nlc3MAHnNldEFsbG93RmlsZUFjY2Vzc0Zyb21GaWxlVVJMcwAjc2V0QWxsb3dVbml2ZXJzYWxBY2Nlc3NGcm9tRmlsZVVSTHMADnNldENvbnRlbnRWaWV3ABRzZXREb21TdG9yYWdlRW5hYmxlZAAVc2V0R2VvbG9jYXRpb25FbmFibGVkABRzZXRKYXZhU2NyaXB0RW5hYmxlZAAjc2V0TWVkaWFQbGF5YmFja1JlcXVpcmVzVXNlckdlc3R1cmUAEXNldFN0YXR1c0JhckNvbG9yABVzZXRTeXN0ZW1VaVZpc2liaWxpdHkAEnNldFdlYkNocm9tZUNsaWVudAAQc2V0V2ViVmlld0NsaWVudAAYc2hvdWxkT3ZlcnJpZGVVcmxMb2FkaW5nAA1zdGFydEFjdGl2aXR5ABZzdGFydEFjdGl2aXR5Rm9yUmVzdWx0AApzdGFydHNXaXRoAAZ0aGlzJDAABnRoaXMkMQABdQABdgAFdmFsJHIABXZhbHVlAAF3AMwBfn5+eyJMY29tL2V4YW1wbGUvbW9qYWFwcC9NYWluQWN0aXZpdHkkMTsiOiIxMTFmNjA5YiIsIkxjb20vZXhhbXBsZS9tb2phYXBwL01haW5BY3Rpdml0eSQyJDE7IjoiOTQ5ZGY0YjQiLCJMY29tL2V4YW1wbGUvbW9qYWFwcC9NYWluQWN0aXZpdHkkMjsiOiJlMzg1ZjkwNyIsIkxjb20vZXhhbXBsZS9tb2phYXBwL01haW5BY3Rpdml0eTsiOiI5NzIwYzZlYiJ9AAIYAXsaNAIZAjkEAFEeAhoBexwBFwECGAF7Gi0CGgF7HAgXABcZFxMXNhcLFwQXFRcCAhoBexwEFxMXNhcLFwQAAQEBAJAgJ4CABIwPKAG4DgACAQEBkCABkCApgIAEqA8qAcgPAAEBAwOQICuAgAS8ECwB2BABAfQQAQHwDwACAQcEAAEAL4GABJwRMQC0EQEE4BEBAZgSAQTMEgEEnBQBBMAUAQHkFAACAAAAvxQAAMUUAAABAAAAzRQAAAIAAADVFAAAxRQAAAEAAADbFAAAAQAAAPEUAABoFQAAAAAAAAAAAAAAAAAAfBUAAAAAAAABAAAAAAAAACkAAAB0FQAAaBUAAAAAAAABAAAAAAAAAC4AAACIFQAAAAAAAAEAAAAAAAAAAAAAAAQAAACQFQAAEAAAAAAAAAABAAAAAAAAAAEAAAB+AAAAcAAAAAIAAAAjAAAAaAIAAAMAAAAjAAAA9AIAAAQAAAAGAAAAmAQAAAUAAAA+AAAAyAQAAAYAAAAEAAAAuAYAAAEgAAAQAAAAOAcAAAMgAAAQAAAAfAoAAAEQAAAZAAAAAAsAAAIgAAB+AAAA1AsAAAQgAAAGAAAAvxQAAAAgAAAEAAAA/xQAAAMQAAAFAAAAaBUAAAYgAAAEAAAAmBUAAAAQAAABAAAA8BUAAA==", "resources.arsc": "AgAMAFACAAABAAAAAQAcAEgAAAABAAAAAAAAAAABAAAgAAAAAAAAAAAAAAAlJXJlcy9taXBtYXAteHh4aGRwaS12NC9pY19sYXVuY2hlci5wbmcAAAIgAfwBAAB/AAAAYwBvAG0ALgB0AGEAcABwAHQAZQBjAGgAbgBpAGMAYQBsAC4AYQBwAGwAaQBrAGEAYwBqAGEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACABAAAAAAAAUAEAAAAAAAAAAAAAAQAcADAAAAABAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAGAG0AaQBwAG0AYQBwAAAAAQAcADAAAAABAAAAAAAAAAABAAAgAAAAAAAAAAAAAAALC2ljX2xhdW5jaGVyAAAAAgIQABQAAAABAAAAAQAAAAAAAAABAlQAaAAAAAEAAAABAAAAWAAAAEAAAAAAAAAAAAAAAAAAgAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAIAAADAAAAAA=="};
+const un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),to64=a=>{let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s)};
+const cat=(...a)=>{const o=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let p=0;for(const x of a){o.set(x,p);p+=x.length}return o};
+const u16=n=>new Uint8Array([n,n>>>8]),u32=n=>new Uint8Array([n,n>>>8,n>>>16,n>>>24]),u64=n=>cat(u32(n),u32(0));
+const lp=(...a)=>{const x=cat(...a);return cat(u32(x.length),x)};
+function patchManifest(src,o){
+  const v=new DataView(src.buffer,src.byteOffset,src.length),chunks=[],S=[];
+  for(let p=8;p<src.length;){const size=v.getUint32(p+4,true);chunks.push(src.slice(p,p+size));p+=size}
+  const pool=chunks.shift(),pv=new DataView(pool.buffer),hs=pv.getUint16(2,true),start=pv.getUint32(20,true);
+  for(let i=0;i<pv.getUint32(8,true);i++){let q=start+pv.getUint32(hs+4*i,true);const n=pv.getUint16(q,true);let s='';for(let k=0;k<n;k++)s+=String.fromCharCode(pv.getUint16(q+2+2*k,true));S.push(s)}
+  const ix=s=>{const i=S.indexOf(s);if(i<0)throw new Error('manifest: '+s);return i};
+  const set={package:o.pkg,versionName:o.vn,label:o.name},ints={versionCode:o.vc,screenOrientation:o.or,minSdkVersion:24,debuggable:0};
+  const out=[];let perm=null,skip=false;
+  for(const c of chunks){
+    const d=new DataView(c.buffer),type=d.getUint16(0,true);
+    const tag=type===0x102||type===0x103?S[d.getUint32(20,true)]:'';
+    if(tag==='uses-permission'){if(type===0x102){perm=perm||[c];skip=true}else{if(perm.length<2)perm.push(c)}continue}
+    if(type===0x102){
+      const a0=16+d.getUint16(24,true),sz=d.getUint16(26,true);
+      for(let i=0;i<d.getUint16(28,true);i++){
+        const a=a0+i*sz,key=S[d.getUint32(a+4,true)];
+        const str=key==='name'&&tag==='activity'?o.activity:set[key];
+        if(str!==undefined){let k=S.indexOf(str);if(k<0)k=S.push(str)-1;d.setUint32(a+8,k,true);d.setUint32(a+16,k,true)}
+        else if(key in ints){d.setUint32(a+16,ints[key]>>>0,true)}
+      }
+    }
+    if(tag==='application'&&type===0x102){
+      for(const name of o.perms){
+        const k=S.push('android.permission.'+name)-1,a=perm[0].slice(),x=new DataView(a.buffer),at=16+x.getUint16(24,true);
+        x.setUint32(at+8,k,true);x.setUint32(at+16,k,true);out.push(a,perm[1].slice());
+      }
+    }
+    out.push(c);
+  }
+  const data=[],offs=[];let len=0;
+  for(const s of S){offs.push(u32(len));const b=new Uint8Array(4+2*s.length);b.set(u16(s.length));for(let k=0;k<s.length;k++)b.set(u16(s.charCodeAt(k)),2+2*k);data.push(b);len+=b.length}
+  const pad=new Uint8Array((4-len%4)%4),st=28+4*S.length,total=st+len+pad.length;
+  const np=cat(u16(1),u16(28),u32(total),u32(S.length),u32(0),u32(0),u32(st),u32(0),...offs,...data,pad);
+  const body=cat(np,...out);
+  return cat(u16(3),u16(8),u32(body.length+8),body);
+}
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+function zipParts(map){
+  const enc=new TextEncoder(),parts=[],dir=[];let off=0;
+  for(const [path,d] of Object.entries(map)){
+    const n=enc.encode(path);let c=0xFFFFFFFF;for(const x of d)c=CRC[(c^x)&255]^(c>>>8);c=(c^0xFFFFFFFF)>>>0;
+    const extra=new Uint8Array((4-(off+30+n.length)%4)%4);
+    const common=cat(u16(20),u16(0x800),u16(0),u16(0),u16(0x5B21),u32(c),u32(d.length),u32(d.length),u16(n.length));
+    const l=cat(u32(0x04034b50),common,u16(extra.length),n,extra,d);
+    dir.push(cat(u32(0x02014b50),u16(20),common,u16(0),u16(0),u16(0),u16(0),u32(0),u32(off),n));
+    parts.push(l);off+=l.length;
+  }
+  const entries=cat(...parts),cd=cat(...dir),count=dir.length;
+  const end=cat(u32(0x06054b50),u16(0),u16(0),u16(count),u16(count),u32(cd.length),u32(off),u16(0));
+  return{entries,cd,end};
+}
+const der=(tag,...a)=>{const x=cat(...a),n=x.length,l=n<128?[n]:n<256?[0x81,n]:[0x82,n>>8,n&255];return cat(new Uint8Array([tag,...l]),x)};
+const RSA={name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'};
+async function sha(a){return new Uint8Array(await crypto.subtle.digest('SHA-256',a))}
+async function newKey(){
+  const k=await crypto.subtle.generateKey(RSA,true,['sign','verify']);
+  const spki=new Uint8Array(await crypto.subtle.exportKey('spki',k.publicKey));
+  const alg=der(0x30,der(6,new Uint8Array([42,134,72,134,247,13,1,1,11])),der(5));
+  const who=der(0x30,der(0x31,der(0x30,der(6,new Uint8Array([85,4,3])),der(0x0c,new TextEncoder().encode('HTML2APK')))));
+  const time=(tag,s)=>der(tag,new TextEncoder().encode(s));
+  const serial=crypto.getRandomValues(new Uint8Array(8));serial[0]=(serial[0]&0x3f)|0x40;
+  const tbs=der(0x30,der(2,serial),alg,who,der(0x30,time(0x17,'200101000000Z'),time(0x18,'20700101000000Z')),who,spki);
+  const sig=new Uint8Array(await crypto.subtle.sign(RSA.name,k.privateKey,tbs));
+  const cert=der(0x30,tbs,alg,der(3,new Uint8Array([0]),sig));
+  return{jwk:await crypto.subtle.exportKey('jwk',k.privateKey),spki:to64(spki),cert:to64(cert)};
+}
+let KEY=null;
+async function getKey(){
+  if(!KEY){try{KEY=JSON.parse(ld('klucz'))}catch(e){}}
+  if(!KEY){KEY=await newKey();sv('klucz',JSON.stringify(KEY))}
+  return KEY;
+}
+async function signApk({entries,cd,end},key){
+  const chunks=[];
+  for(const part of [entries,cd,end])for(let i=0;i<part.length;i+=1048576){const c=part.subarray(i,i+1048576);chunks.push(await sha(cat(new Uint8Array([0xa5]),u32(c.length),c)))}
+  const digest=await sha(cat(new Uint8Array([0x5a]),u32(chunks.length),...chunks));
+  const signed=cat(lp(lp(u32(0x0103),lp(digest))),lp(lp(un64(key.cert))),u32(0));
+  const pk=await crypto.subtle.importKey('jwk',key.jwk,RSA,false,['sign']);
+  const sig=new Uint8Array(await crypto.subtle.sign(RSA.name,pk,signed));
+  const value=lp(lp(lp(signed),lp(lp(u32(0x0103),lp(sig))),lp(un64(key.spki))));
+  const pair=cat(u64(value.length+4),u32(0x7109871a),value),size=pair.length+24;
+  const block=cat(u64(size),pair,u64(size),new TextEncoder().encode('APK Sig Block 42'));
+  const e=end.slice();e.set(u32(entries.length+block.length),16);
+  return new Blob([entries,block,cd,e],{type:'application/vnd.android.package-archive'});
+}
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;').replace(/'/g,"\\'");
+function mkIcon(){return new Promise(res=>{
+  const c=document.createElement('canvas');c.width=c.height=192;const x=c.getContext('2d');
+  const done=()=>c.toBlob(res,'image/png');const f=$('ic').files[0];
+  if(f){const im=new Image();im.onload=()=>{x.drawImage(im,0,0,192,192);done()};im.onerror=()=>{def();done()};im.src=URL.createObjectURL(f)}
+  else{def();done()}
+  function def(){x.fillStyle=$('ik').value;x.fillRect(0,0,192,192);x.fillStyle='#fff';x.font='bold 110px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(($('nm').value.trim()[0]||'A').toUpperCase(),96,102)}
+})}
+$('go').onclick=async()=>{
+  try{
+    const pkg=$('pk').value.trim(),name=$('nm').value.trim()||'App',o=id=>$(id).checked;
+    if(!/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/.test(pkg))return log(t('badpkg'));
+    if(!F.size)return log(t('nofiles'));
+    const start=$('st').value.trim()||'index.html';
+    if(!F.has(start)||!/\.html?$/i.test(start)||/[#?]/.test(start))return log(t('nostart'));
+    if(start!=='html2apk.html'&&F.has('html2apk.html'))return log(t('reserved'));
+    if(!globalThis.crypto||!crypto.subtle)return log(t('nocrypto'));
+    log(t('gen'));
+    const perms=[];if(o('in'))perms.push('INTERNET','ACCESS_NETWORK_STATE');
+    if(o('cm'))perms.push('CAMERA','RECORD_AUDIO','MODIFY_AUDIO_SETTINGS');
+    if(o('gp'))perms.push('ACCESS_FINE_LOCATION','ACCESS_COARSE_LOCATION');
+    if(o('vb'))perms.push('VIBRATE');
+    const map={'AndroidManifest.xml':patchManifest(un64(TPL['AndroidManifest.xml']),{pkg,name,perms,
+      vn:$('vn').value.trim()||'1.0',vc:parseInt($('vc').value)||1,or:{portrait:1,landscape:0}[$('or').value]??-1,
+      activity:(o('wm')?'com.tapptechnical.aplikacja':'com.example.mojaapp')+'.MainActivity'})};
+    for(const n of ['classes.dex','classes2.dex','classes3.dex','resources.arsc'])map[n]=un64(TPL[n]);
+    map['res/mipmap-xxxhdpi-v4/ic_launcher.png']=new Uint8Array(await (await mkIcon()).arrayBuffer());
+    for(const [p,d] of F)map['assets/'+p]=d instanceof Uint8Array?d:new Uint8Array(await d.arrayBuffer());
+    if(start!=='html2apk.html')map['assets/html2apk.html']=new TextEncoder().encode('<!DOCTYPE html><meta charset="utf-8"><script>location.replace(encodeURI('+JSON.stringify(start).replace(/</g,'\\u003c')+'))<\/script>');
+    const apk=await signApk(zipParts(map),await getKey());
+    $('lg').innerHTML='<b>'+t('done')+'</b><a class="go" id="dl">'+t('dla')+'</a><p>'+t('inst')+'</p>';
+    const a=$('dl');a.href=URL.createObjectURL(apk);a.download=pkg+'.apk';
+    if(/; wv\)/.test(navigator.userAgent)||location.protocol==='content:')$('lg').insertAdjacentHTML('beforeend','<p><b>'+t('chrome')+'</b></p>');
+  }catch(e){log(t('err')+e.message)}
+};
+$('ke').onclick=async()=>{try{save(new Blob([JSON.stringify(await getKey())],{type:'application/json'}),'klucz-apk.json')}catch(e){log(t('err')+e.message)}};
+$('ki').onclick=()=>$('kf').click();
+$('kf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const k=JSON.parse(await f.text());if(!k.jwk||!k.cert||!k.spki)throw new Error('JSON');KEY=k;sv('klucz',JSON.stringify(k));log(t('keyok'),1)}catch(x){log(t('err')+x.message)}};
+const T={
+title:["Konwerter","Converter","Convertitore","Konverter","Convertisseur"],
+nostart:["Podaj poprawny plik startowy .html (np. index.html).","Enter a valid .html start file (e.g. index.html).","Inserisci un file di avvio .html valido (es. index.html).","Gib eine gültige .html-Startdatei an (z. B. index.html).","Saisissez un fichier de démarrage .html valide (ex. index.html)."],
+go:["Przygotuj APK →","Prepare APK →","Prepara APK →","APK vorbereiten →","Préparer l’APK →"],
+sub:["Zamieniasz swoją stronę HTML w aplikację na Androida.","Turn your HTML page into an Android app.","Trasforma la tua pagina HTML in un’app Android.","Verwandle deine HTML-Seite in eine Android-App.","Transformez votre page HTML en application Android."],
+s2:["Aplikacja","App","App","App","Application"],
+s3:["Opcje","Options","Opzioni","Optionen","Options"],
+set:["Ustawienia","Settings","Impostazioni","Einstellungen","Paramètres"],
+st:["Plik startowy","Start file","File di avvio","Startdatei","Fichier de démarrage"],
+nm:["Nazwa aplikacji","App name","Nome dell’app","App-Name","Nom de l’application"],
+pk:["Pakiet","Package","Pacchetto","Paket","Paquet"],
+ver:["Wersja","Version","Versione","Version","Version"],
+vc:["Kod wersji","Version code","Codice versione","Versionscode","Code de version"],
+ic:["Ikona (opcjonalnie)","Icon (optional)","Icona (facoltativa)","Symbol (optional)","Icône (facultatif)"],
+ik:["Kolor ikony","Icon color","Colore icona","Symbolfarbe","Couleur de l’icône"],
+or:["Orientacja ekranu","Screen orientation","Orientamento schermo","Bildschirmausrichtung","Orientation de l’écran"],
+auto:["Automatyczna","Automatic","Automatico","Automatisch","Automatique"],
+por:["Tylko pionowo","Portrait only","Solo verticale","Nur Hochformat","Portrait uniquement"],
+lan:["Tylko poziomo","Landscape only","Solo orizzontale","Nur Querformat","Paysage uniquement"],
+in:["Dostęp do internetu","Internet access","Accesso a internet","Internetzugriff","Accès à internet"],
+cm:["Aparat i mikrofon","Camera and microphone","Fotocamera e microfono","Kamera und Mikrofon","Caméra et microphone"],
+gp:["Lokalizacja (GPS)","Location (GPS)","Posizione (GPS)","Standort (GPS)","Localisation (GPS)"],
+vb:["Wibracje","Vibration","Vibrazione","Vibration","Vibrations"],
+wm:["Mały znak wodny „Generated to apk by TappTechnical”","Small watermark “Generated to apk by TappTechnical”","Piccola filigrana «Generated to apk by TappTechnical»","Kleines Wasserzeichen „Generated to apk by TappTechnical“","Petit filigrane « Generated to apk by TappTechnical »"],
+tab0:["Motyw","Theme","Tema","Design","Thème"],
+tab1:["Język","Language","Lingua","Sprache","Langue"],
+tab2:["O aplikacji","About","Info","Info","À propos"],
+light:["Jasny","Light","Chiaro","Hell","Clair"],
+dark:["Ciemny","Dark","Scuro","Dunkel","Sombre"],
+ab1:["Konwerter HTML → APK","HTML → APK Converter","Convertitore HTML → APK","HTML → APK Konverter","Convertisseur HTML → APK"],
+abv:["Wersja 1.0","Version 1.0","Versione 1.0","Version 1.0","Version 1.0"],
+rs:["Przywróć ustawienia domyślne","Reset settings","Ripristina impostazioni","Einstellungen zurücksetzen","Réinitialiser les paramètres"],
+s1:["Pliki aplikacji","App files","File dell’app","App-Dateien","Fichiers de l’application"],
+bf:["Pliki","Files","File","Dateien","Fichiers"],
+bd:["Folder","Folder","Cartella","Ordner","Dossier"],
+cnt:["Plików: {0}.","Files: {0}.","File: {0}.","Dateien: {0}.","Fichiers : {0}."],
+nofiles:["Najpierw dodaj pliki aplikacji (pliki, folder lub ZIP).","Add your app files first (files, folder or ZIP).","Aggiungi prima i file dell’app (file, cartella o ZIP).","Füge zuerst die App-Dateien hinzu (Dateien, Ordner oder ZIP).","Ajoutez d’abord les fichiers de l’application (fichiers, dossier ou ZIP)."],
+dla:["Pobierz APK", "Download APK", "Scarica APK", "APK herunterladen", "Télécharger l’APK"],
+inst:["Otwórz pobrany plik i zezwól na instalację z tego źródła. Wymaga Androida 7 lub nowszego.", "Open the file and allow installing from this source. Requires Android 7 or newer.", "Apri il file e consenti l’installazione da questa origine. Richiede Android 7 o successivo.", "Öffne die Datei und erlaube die Installation aus dieser Quelle. Ab Android 7.", "Ouvrez le fichier et autorisez l’installation depuis cette source. Android 7 ou plus récent."],
+perm:["Aparat, mikrofon i GPS włącz po instalacji w ustawieniach telefonu (Uprawnienia aplikacji).", "After installing, enable camera, microphone and GPS in the phone settings (App permissions).", "Dopo l’installazione attiva fotocamera, microfono e GPS nelle impostazioni (Autorizzazioni app).", "Kamera, Mikrofon und GPS nach der Installation in den Einstellungen aktivieren (App-Berechtigungen).", "Après l’installation, activez caméra, micro et GPS dans les paramètres (Autorisations)."],
+keyinfo:["Klucz podpisu: zapisz go. Bez niego nie zaktualizujesz zainstalowanej aplikacji. Nikomu go nie wysyłaj.", "Signing key: save it. Without it you cannot update an installed app. Do not send it to anyone.", "Chiave di firma: salvala. Senza non puoi aggiornare l’app installata. Non inviarla a nessuno.", "Signaturschlüssel: sichern. Ohne ihn kein Update der installierten App. Nicht weitergeben.", "Clé de signature : sauvegardez-la. Sans elle, pas de mise à jour. Ne l’envoyez à personne."],
+ke:["Zapisz klucz", "Save key", "Salva chiave", "Schlüssel sichern", "Sauvegarder la clé"],
+ki:["Wczytaj klucz", "Load key", "Carica chiave", "Schlüssel laden", "Charger la clé"],
+keyok:["Klucz wczytany.", "Key loaded.", "Chiave caricata.", "Schlüssel geladen.", "Clé chargée."],
+reserved:["Zmień nazwę pliku html2apk.html – jest zajęta.", "Rename html2apk.html – the name is reserved.", "Rinomina html2apk.html: nome riservato.", "html2apk.html umbenennen – Name ist reserviert.", "Renommez html2apk.html : nom réservé."],
+nocrypto:["Ta przeglądarka nie pozwala podpisać APK. Otwórz plik w Chrome.", "This browser cannot sign the APK. Open the file in Chrome.", "Questo browser non può firmare l’APK. Apri il file in Chrome.", "Dieser Browser kann nicht signieren. Öffne die Datei in Chrome.", "Ce navigateur ne peut pas signer. Ouvrez le fichier dans Chrome."],
+chrome:["Tutaj pobieranie może nie działać. Otwórz konwerter w Chrome pod adresem https://.","Downloading may not work here. Open the converter in Chrome at an https:// address.","Qui il download potrebbe non funzionare. Apri il convertitore in Chrome da un indirizzo https://.","Hier klappt der Download evtl. nicht. Öffne den Konverter in Chrome über eine https://-Adresse.","Le téléchargement peut échouer ici. Ouvrez le convertisseur dans Chrome via une adresse https://."],
+err:["Błąd: ","Error: ","Errore: ","Fehler: ","Erreur : "],
+badpkg:["Błędna nazwa pakietu. Przykład: com.firma.aplikacja","Invalid package name. Example: com.company.app","Nome pacchetto non valido. Esempio: com.azienda.app","Ungültiger Paketname. Beispiel: com.firma.app","Nom de paquet invalide. Exemple : com.societe.app"],
+gen:["Generuję…","Generating…","Generazione…","Wird erzeugt…","Génération…"],
+done:["Gotowe!","Done!","Fatto!","Fertig!","Terminé !"],
+};
+const LN=['pl','en','it','de','fr'],NM=['Polski','English','Italiano','Deutsch','Français'];
+let li=0;
+const t=(k,...a)=>{let x=(T[k]||[])[li]||k;a.forEach((v,i)=>x=x.replace('{'+i+'}',v));return x};
+const sv=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},ld=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const $$=q=>document.querySelectorAll(q);
+function setTheme(m){document.documentElement.dataset.theme=m;sv('tema',m);$$('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m))}
+function setLang(i){li=i;sv('jez',i);document.documentElement.lang=LN[i];
+  $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-h]').forEach(e=>e.innerHTML=t(e.dataset.h));
+  $$('[data-l]').forEach(b=>b.classList.toggle('on',+b.dataset.l===i));showFiles()}
+[['bf','if'],['bd','id'],['bz','iz']].forEach(([b,i])=>$(b).onclick=()=>$(i).click());
+['if','id'].forEach(i=>$(i).onchange=e=>{if(e.target.files.length)setFiles([...e.target.files].map(f=>[f.webkitRelativePath||f.name,f]));e.target.value=''});
+$('iz').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{setFiles(await unzip(f));log('')}catch(x){log(t('err')+x.message)}};
+$('ln').innerHTML=NM.map((n,i)=>'<button data-l="'+i+'">'+n+'</button>').join('');
+$$('[data-l]').forEach(b=>b.onclick=()=>setLang(+b.dataset.l));
+$$('[data-m]').forEach(b=>b.onclick=()=>setTheme(b.dataset.m));
+$$('[data-tab]').forEach(b=>b.onclick=()=>{$$('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));$$('.pn').forEach(p=>p.hidden=p.dataset.p!==b.dataset.tab)});
+const sysDark=()=>matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+const sysLang=()=>Math.max(0,LN.indexOf((navigator.language||'pl').slice(0,2)));
+$('rs').onclick=()=>{setTheme(sysDark());setLang(sysLang())};
+setTheme(ld('tema')||sysDark());
+setLang(ld('jez')!==null&&LN[+ld('jez')]?+ld('jez'):sysLang());
+</script>
+</body>
+</html>
