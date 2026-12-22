@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML → APK Lokalny Generator</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --accent-soft: #ecfdf5;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --err: #b91c1c;
+      --err-soft: #fef2f2;
+      --radius: 14px;
+      --shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; position: sticky; top: 0; z-index: 20; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(135deg, #10b981, #0284c7); color: #fff; font-weight: 800; font-size: 17px; display: grid; place-items: center; }
+    .brand h1 { font-size: 1.05rem; font-weight: 700; }
+    .brand p { font-size: 0.8rem; color: var(--muted); }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge { font-size: 0.78rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--muted); }
+    .badge.ok { background: var(--accent-soft); border-color: #a7f3d0; color: var(--accent-dark); }
+    button { font-family: inherit; font-size: 0.88rem; font-weight: 600; border: none; border-radius: 10px; padding: 9px 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .container { max-width: 1400px; margin: 0 auto; padding: 20px 24px 48px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; align-items: start; }
+    @media (max-width: 1060px) { .container { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; margin-bottom: 18px; }
+    .card-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #fcfdfe; }
+    .card-title { font-size: 0.95rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .step { width: 22px; height: 22px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); font-size: 0.78rem; font-weight: 700; display: grid; place-items: center; }
+    .card-body { padding: 18px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 680px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    input[type="text"], input[type="color"], select { width: 100%; padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; font-family: inherit; font-size: 0.9rem; color: var(--text); background: #fff; }
+    input[type="color"] { height: 38px; padding: 3px 6px; cursor: pointer; }
+    .perms { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .perm-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-alt); border: 1px solid var(--border); padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; cursor: pointer; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .upload-label { font-size: 0.82rem; font-weight: 600; color: var(--text); background: var(--surface-alt); border: 1px dashed #94a3b8; padding: 7px 13px; border-radius: 9px; cursor: pointer; }
+    textarea.editor { width: 100%; min-height: 310px; padding: 14px; border-radius: 11px; border: 1px solid #1e293b; background: #0f172a; color: #e2e8f0; font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.55; resize: vertical; }
+    .preview-box { display: flex; justify-content: center; background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%); border: 1px solid var(--border); border-radius: 14px; padding: 18px 12px; }
+    .phone { width: 300px; max-width: 100%; height: 520px; background: #111827; border-radius: 32px; padding: 11px; display: flex; flex-direction: column; }
+    .screen { flex: 1; background: #fff; border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
+    .status-bar { color: #fff; font-size: 0.72rem; font-weight: 600; padding: 6px 14px; display: flex; justify-content: space-between; align-items: center; }
+    iframe#previewFrame { flex: 1; width: 100%; border: none; background: #fff; }
+    .log-box { background: #0f172a; color: #cbd5e1; font-family: var(--font-mono); font-size: 0.78rem; padding: 14px; border-radius: 11px; min-height: 130px; max-height: 220px; overflow: auto; white-space: pre-wrap; margin-top: 10px; }
+    .alert { padding: 12px 14px; border-radius: 11px; font-size: 0.83rem; margin-top: 12px; display: none; }
+    .alert.ok { display: block; background: var(--accent-soft); border: 1px solid #a7f3d0; color: #065f46; }
+    .alert.warn { display: block; background: var(--warn-soft); border: 1px solid #fde68a; color: #78350f; }
+    .alert.err { display: block; background: var(--err-soft); border: 1px solid #fecaca; color: #991b1b; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">APK</div>
+    <div>
+      <h1>HTML → APK Lokalny Generator</h1>
+      <p>Bez GitHuba i bez tokenów — wysyła HTML do lokalnego silnika i pobiera gotowy .APK</p>
+    </div>
+  </div>
+  <div class="header-right">
+    <span id="engineBadge" class="badge">Sprawdzanie silnika...</span>
+    <button class="btn-secondary" onclick="checkEngine()">Sprawdź silnik</button>
+    <button class="btn-primary" id="buildBtn" onclick="buildApk()">⚡ Zbuduj i pobierz .APK</button>
+  </div>
+</header>
+
+<main class="container">
+  <div>
+    <section class="card">
+      <div class="card-header"><div class="card-title"><span class="step">1</span> Parametry aplikacji Android</div></div>
+      <div class="card-body">
+        <div class="grid-2" style="margin-bottom: 14px;">
+          <div class="field">
+            <label for="appName">Nazwa aplikacji</label>
+            <input id="appName" type="text" value="Moja Apka" oninput="refreshPreview()" />
+          </div>
+          <div class="field">
+            <label for="packageName">Nazwa pakietu (Package ID)</label>
+            <input id="packageName" type="text" value="com.lokalne.mojaapka" />
+          </div>
+        </div>
+        <div class="grid-3" style="margin-bottom: 14px;">
+          <div class="field">
+            <label for="versionName">Wersja</label>
+            <input id="versionName" type="text" value="1.0.0" />
+          </div>
+          <div class="field">
+            <label for="minSdk">Minimalny Android</label>
+            <select id="minSdk">
+              <option value="24" selected>Android 7.0 (API 24)</option>
+              <option value="26">Android 8.0 (API 26)</option>
+              <option value="28">Android 9.0 (API 28)</option>
+              <option value="30">Android 11 (API 30)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="themeColor">Kolor paska</label>
+            <input id="themeColor" type="color" value="#10b981" oninput="refreshPreview()" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Uprawnienia</label>
+          <div class="perms">
+            <label class="perm-chip"><input type="checkbox" class="perm" value="android.permission.INTERNET" checked /> Internet</label>
+            <label class="perm-chip"><input type="checkbox" class="perm" value="android.permission.ACCESS_NETWORK_STATE" checked /> Stan sieci</label>
+            <label class="perm-chip"><input type="checkbox" class="perm" value="android.permission.VIBRATE" /> Wibracje</label>
+            <label class="perm-chip"><input type="checkbox" class="perm" value="android.permission.CAMERA" /> Aparat</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="step">2</span> Kod HTML aplikacji</div>
+        <button class="btn-blue" onclick="refreshPreview()">Odśwież podgląd</button>
+      </div>
+      <div class="card-body">
+        <div class="toolbar">
+          <label class="upload-label">
+            📂 Wgraj plik .html
+            <input type="file" id="fileInput" accept=".html,.htm" style="display:none" onchange="loadHtmlFile(event)" />
+          </label>
+          <span style="font-size:0.78rem; color:var(--muted);">HTML + CSS + JS trafia bezpośrednio do kompilatora</span>
+        </div>
+        <textarea id="htmlCode" class="editor" oninput="refreshPreview()"><!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moja Apka</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #f8fafc; color: #0f172a; }
+    .box { max-width: 400px; margin: 0 auto; background: #fff; padding: 22px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+    button { width: 100%; padding: 12px; border: 0; border-radius: 10px; background: #10b981; color: #fff; font-weight: 700; font-size: 1rem; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Gotowe do budowy APK</h2>
+    <p>Edytuj lub wgraj plik HTML i kliknij „Zbuduj i pobierz .APK”.</p>
+    <button onclick="alert('Działa w Android WebView!')">Testuj</button>
+  </div>
+</body>
+</html></textarea>
+      </div>
+    </section>
+  </div>
+
+  <div>
+    <section class="card">
+      <div class="card-header"><div class="card-title"><span class="step">3</span> Podgląd na żywo</div></div>
+      <div class="card-body">
+        <div class="preview-box">
+          <div class="phone">
+            <div class="screen">
+              <div class="status-bar" id="statusBar">
+                <span id="statusTitle">Moja Apka</span>
+                <span>Android</span>
+              </div>
+              <iframe id="previewFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-modals"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title"><span class="step">4</span> Lokalny silnik i pobieranie .APK</div>
+        <input id="engineUrl" type="text" value="http://127.0.0.1:8765" style="width:185px; padding:6px 10px; font-size:0.82rem;" />
+      </div>
+      <div class="card-body">
+        <p style="font-size:0.84rem; color:var(--muted);">
+          Wysyła projekt na lokalny silnik (<code>127.0.0.1:8765</code>) i zwraca gotowy plik <strong>.apk</strong> do pobrania.
+        </p>
+        <div id="statusAlert" class="alert"></div>
+        <div class="log-box" id="logBox">Oczekiwanie na akcję...</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  function log(msg) {
+    const box = document.getElementById('logBox');
+    const time = new Date().toLocaleTimeString('pl-PL');
+    box.textContent += `[${time}] ${msg}
+`;
+    box.scrollTop = box.scrollHeight;
+  }
+  function showAlert(type, text) {
+    const el = document.getElementById('statusAlert');
+    el.className = `alert ${type}`;
+    el.textContent = text;
+  }
+  function refreshPreview() {
+    document.getElementById('statusTitle').textContent = document.getElementById('appName').value || 'Moja Apka';
+    document.getElementById('statusBar').style.background = document.getElementById('themeColor').value || '#10b981';
+    document.getElementById('previewFrame').srcdoc = document.getElementById('htmlCode').value;
+  }
+  function loadHtmlFile(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      document.getElementById('htmlCode').value = ev.target.result || '';
+      refreshPreview();
+      log(`Wczytano plik: ${file.name}`);
+    };
+    reader.readAsText(file);
+  }
+  async function checkEngine() {
+    const base = document.getElementById('engineUrl').value.replace(/\/+$/, '');
+    const badge = document.getElementById('engineBadge');
+    try {
+      const res = await fetch(`${base}/health`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      badge.textContent = data.sdkReady ? 'Silnik APK gotowy' : 'Silnik online (brak SDK)';
+      badge.className = 'badge ok';
+      log(`Połączono z silnikiem (${base}). SDK gotowe: ${Boolean(data.sdkReady)}`);
+      if (!data.sdkReady) {
+        showAlert('warn', 'Silnik działa, ale nie wykryto Gradle / Android SDK w systemie. Zainstaluj Android SDK i Gradle, aby budować .APK.');
+      } else {
+        showAlert('ok', 'Lokalny silnik jest gotowy do budowy plików .APK.');
+      }
+    } catch (err) {
+      badge.textContent = 'Silnik offline';
+      badge.className = 'badge';
+      log(`Brak połączenia z silnikiem (${base}): ${err.message}`);
+      showAlert('warn', 'Uruchom lokalny silnik apk_engine.py na swoim komputerze (port 8765).');
+    }
+  }
+  async function buildApk() {
+    const base = document.getElementById('engineUrl').value.replace(/\/+$/, '');
+    const btn = document.getElementById('buildBtn');
+    const appName = document.getElementById('appName').value.trim() || 'Moja Apka';
+    const packageName = document.getElementById('packageName').value.trim() || 'com.lokalne.mojaapka';
+    const versionName = document.getElementById('versionName').value.trim() || '1.0.0';
+    const minSdk = Number(document.getElementById('minSdk').value || 24);
+    const themeColor = document.getElementById('themeColor').value || '#10b981';
+    const html = document.getElementById('htmlCode').value;
+    const permissions = Array.from(document.querySelectorAll('.perm:checked')).map(c => c.value);
+
+    btn.disabled = true;
+    log(`Wysyłanie "${appName}" (${packageName}) do budowy .APK...`);
+    try {
+      const res = await fetch(`${base}/build-apk`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ appName, packageName, versionName, minSdk, themeColor, permissions, html })
+      });
+      if (!res.ok) {
+        throw new Error(await res.text() || `HTTP ${res.status}`);
+      }
+      const blob = await res.blob();
+      const safeFile = appName.toLowerCase().replace(/[^a-z0-9-_]+/g, '_') || 'aplikacja';
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${safeFile}.apk`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      log(`Pobrano gotowy plik: ${safeFile}.apk`);
+      showAlert('ok', `Gotowe! Pobrano plik ${safeFile}.apk do instalacji na Androidzie.`);
+    } catch (err) {
+      log(`Błąd: ${err.message}`);
+      showAlert('err', `Nie udało się zbudować .APK: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  refreshPreview();
+  checkEngine();
+</script>
+</body>
+</html>
