@@ -1,4 +1,4 @@
-Projekt Android (WebView) dla: Konwerter offline
+Projekt Android (WebView) dla: Panelhtml
 
 Jak zrobić APK:
 A) Android Studio: File > Open > wybierz ten folder > Build > Build APK(s).
